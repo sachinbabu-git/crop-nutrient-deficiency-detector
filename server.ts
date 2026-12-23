@@ -46,6 +46,32 @@ app.post("/api/analyze", async (req, res) => {
       return res.status(400).json({ error: "Please provide the image MIME type." });
     }
 
+    // Reject unsupported file types before spending an AI API call on them.
+    // These are the image formats the vision model accepts as inline data.
+    const SUPPORTED_IMAGE_TYPES = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/heic",
+      "image/heif",
+    ];
+    if (!SUPPORTED_IMAGE_TYPES.includes(mimeType)) {
+      return res.status(415).json({
+        error: `Unsupported image type "${mimeType}". Please upload a JPEG, PNG, WebP, HEIC, or HEIF image.`,
+      });
+    }
+
+    // The image must be a base64 string; anything else would fail downstream
+    // with a confusing model error instead of a clear client error.
+    if (typeof image !== "string" || !/^[A-Za-z0-9+/=\s]+$/.test(image)) {
+      return res.status(400).json({ error: "Image data must be a base64-encoded string." });
+    }
+
+    // cropHint is interpolated into the model prompt, so keep it short text.
+    if (cropHint !== undefined && (typeof cropHint !== "string" || cropHint.length > 100)) {
+      return res.status(400).json({ error: "Crop hint must be text of at most 100 characters." });
+    }
+
     // Try to initialize GenAI safely
     let ai;
     try {
