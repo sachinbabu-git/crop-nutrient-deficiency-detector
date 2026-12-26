@@ -83,6 +83,39 @@ Then open the local URL shown in the terminal (usually `http://localhost:5173`).
 4. Read the detected deficiency and the suggested explanation.
 5. Check the **History** page for past scans and the **Knowledge Base** for more on each deficiency.
 
+## API
+
+### `GET /api/health`
+
+Returns `{ "status": "ok", "time": "<ISO timestamp>" }`.
+
+### `POST /api/analyze`
+
+Request body (JSON):
+
+```json
+{
+  "image": "<base64-encoded image data>",
+  "mimeType": "image/jpeg",
+  "cropHint": "Tomato"
+}
+```
+
+- `image` (required): base64-encoded image string.
+- `mimeType` (required): one of `image/jpeg`, `image/png`, `image/webp`, `image/heic`, `image/heif`.
+- `cropHint` (optional): short text hint (max 100 characters) added to the analysis prompt.
+
+Successful response fields include `detectedDeficiency`, `confidence` (0.0–1.0), `cropType`, `severity` (`Healthy` / `Mild` / `Moderate` / `Severe`), `symptoms`, `explanation`, `causes`, and `recommendations`.
+
+Error responses return `{ "error": "<message>" }` with a matching HTTP status:
+
+| Status | When |
+| --- | --- |
+| 400 | Missing image or MIME type, non-base64 image data, or an over-long crop hint |
+| 415 | Unsupported image type (anything outside the list above) |
+
+Invalid requests are rejected before any AI model call is made, so bad input never spends API quota.
+
 ## Limitations
 
 - Results come from an AI model and are indicative, not a laboratory diagnosis. Confirm with soil or tissue testing or an agricultural expert before acting.
