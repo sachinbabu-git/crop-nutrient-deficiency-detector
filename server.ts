@@ -208,6 +208,13 @@ app.post("/api/analyze", async (req, res) => {
           attempts++;
           console.warn(`Error on ${model} (attempt ${attempts}): ${err.message || err}`);
 
+          // Fail fast on non-retryable errors (invalid key, bad request):
+          // retrying other models with the same key only makes the UI hang.
+          const msg = String(err.message || err);
+          if (msg.includes("API_KEY_INVALID") || msg.includes("API key not valid")) {
+            throw new Error("GEMINI_API_KEY is invalid. Create a fresh key at aistudio.google.com/apikey, update .env, and restart the server.");
+          }
+
           if (attempts < maxAttempts) {
             const delay = attempts * 1500;
             console.log(`Waiting ${delay}ms before retrying...`);
