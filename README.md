@@ -6,6 +6,8 @@ A full-stack web application that analyzes crop-leaf images using an AI vision m
 
 ---
 
+![NutriScan frontend — diagnose crop deficiencies from a leaf photo](docs/crop-home.png)
+
 ## Overview
 
 Nutrient deficiencies in crops (nitrogen, phosphorus, potassium and others) often show up as visible changes in leaves, such as yellowing, browning edges or spotting. This app lets a user upload a photo of a crop leaf, sends it to an AI vision model through a Node.js/Express backend, and returns the likely deficiency along with a short explanation.
