@@ -218,7 +218,7 @@ export default function App() {
     const files = e.dataTransfer.files;
     if (files && files.length > 0) {
       const file = files[0];
-      if (file.type.startsWith("image/")) {
+      if (["image/jpeg","image/png","image/webp","image/heic","image/heif"].includes(file.type)) {
         setSelectedFile(file);
         const url = URL.createObjectURL(file);
         setPreviewUrl(url);
@@ -226,7 +226,7 @@ export default function App() {
         const base64 = await fileToBase64(file);
         processImage(base64, file.type, url);
       } else {
-        alert("Please drop a valid image file.");
+        setError("That file type is not supported. Please drop a JPEG, PNG, WebP, HEIC or HEIF image.");
       }
     }
   };
@@ -243,11 +243,11 @@ export default function App() {
       // Small real tomato leaf like thumbnail
       base64 = "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
       selectedHint = "Tomato - Young yellow leaves";
-      preview = "https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=600&q=85";
+      preview = "https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=600&q=85";
     } else if (sampleId === "corn_nitrogen") {
       base64 = "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
       selectedHint = "Zea mays (Corn) - Stunted yellow growth";
-      preview = "https://images.unsplash.com/photo-1552554706-74117f2600ae?auto=format&fit=crop&w=600&q=85";
+      preview = "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=85";
     }
 
     setCropHint(selectedHint);
@@ -414,6 +414,8 @@ export default function App() {
                   <input
                     type="text"
                     placeholder="e.g., Tomato, Corn, Apple, Grape, Soy"
+                    aria-label="Crop species (optional)"
+                    maxLength={100}
                     value={cropHint}
                     onChange={(e) => setCropHint(e.target.value)}
                     className="px-4 py-2.5 text-sm border border-slate-200 rounded-xl bg-slate-50/50 hover:bg-slate-50 text-slate-800 max-w-sm w-full outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-emerald-600 transition-all font-sans"
@@ -439,7 +441,8 @@ export default function App() {
                       type="file"
                       ref={fileInputRef}
                       onChange={handleFileChange}
-                      accept="image/*"
+                      accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                      aria-label="Upload a leaf image (JPEG, PNG, WebP, HEIC or HEIF)"
                       className="hidden"
                     />
 
@@ -505,7 +508,7 @@ export default function App() {
                     >
                       <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-inner group-hover:scale-105 transition-transform duration-200">
                         <img
-                          src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=150&q=80"
+                          src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=150&q=80"
                           alt="Tomato sample"
                           className="w-full h-full object-cover"
                         />
@@ -530,7 +533,7 @@ export default function App() {
                     >
                       <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-inner group-hover:scale-105 transition-transform duration-200">
                         <img
-                          src="https://images.unsplash.com/photo-1552554706-74117f2600ae?auto=format&fit=crop&w=150&q=80"
+                          src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=150&q=80"
                           alt="Corn sample"
                           className="w-full h-full object-cover"
                         />
