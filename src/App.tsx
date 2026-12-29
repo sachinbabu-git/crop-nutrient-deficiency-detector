@@ -243,11 +243,11 @@ export default function App() {
       // Small real tomato leaf like thumbnail
       base64 = "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
       selectedHint = "Tomato - Young yellow leaves";
-      preview = "https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=600&q=85";
+      preview = "/specimens/tomato.jpg";
     } else if (sampleId === "corn_nitrogen") {
       base64 = "/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
       selectedHint = "Zea mays (Corn) - Stunted yellow growth";
-      preview = "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=85";
+      preview = "/specimens/maize.jpg";
     }
 
     setCropHint(selectedHint);
@@ -508,7 +508,7 @@ export default function App() {
                     >
                       <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-inner group-hover:scale-105 transition-transform duration-200">
                         <img
-                          src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=150&q=80"
+                          src="/specimens/tomato.jpg"
                           alt="Tomato sample"
                           className="w-full h-full object-cover"
                         />
@@ -533,7 +533,7 @@ export default function App() {
                     >
                       <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shrink-0 shadow-inner group-hover:scale-105 transition-transform duration-200">
                         <img
-                          src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=150&q=80"
+                          src="/specimens/maize.jpg"
                           alt="Corn sample"
                           className="w-full h-full object-cover"
                         />
