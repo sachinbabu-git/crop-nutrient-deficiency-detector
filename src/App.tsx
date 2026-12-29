@@ -337,9 +337,9 @@ export default function App() {
                 </div>
                 <div className="bg-white/90 border border-amber-100 rounded-xl p-4 space-y-3 text-xs font-medium">
                   <ol className="list-decimal list-inside space-y-1 text-amber-900/90 pl-1 font-sans">
-                    <li>Click on the <strong>Settings</strong> cog icon in the upper-right corner.</li>
-                    <li>Open the <strong>Secrets</strong> panel.</li>
-                    <li>Add <strong>GEMINI_API_KEY</strong> along with your Google AI Studio API key.</li>
+                    <li>Create a <strong>.env</strong> file in the project root (copy <strong>.env.example</strong>).</li>
+                    <li>Get a free key from <strong>Google AI Studio</strong> (aistudio.google.com).</li>
+                    <li>Set <strong>GEMINI_API_KEY=your_key_here</strong> in .env, then restart the dev server.</li>
                   </ol>
                   <p className="text-[11px] text-amber-800/80 leading-relaxed italic">
                     Once set up, reload the diagnostic scanner to initiate live crop recognition.

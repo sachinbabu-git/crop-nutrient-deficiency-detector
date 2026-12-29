@@ -16,7 +16,7 @@ app.use(express.json({ limit: "25mb" }));
 function getGenAIClient() {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
-    throw new Error("GEMINI_API_KEY is not configured. Please add it to the Secrets panel in Settings.");
+    throw new Error("GEMINI_API_KEY is not configured. Create a .env file in the project root with GEMINI_API_KEY=your_key_here and restart the server.");
   }
   return new GoogleGenAI({
     apiKey: apiKey,
