@@ -1,8 +1,12 @@
 {
-  "name": "react-example",
+  "name": "crop-nutrient-deficiency-detector",
+  "description": "AI-powered detection of nutrient deficiencies in crop leaves and fruits, with severity estimation and treatment guides.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "tsx server.ts",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
