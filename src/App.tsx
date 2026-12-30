@@ -625,7 +625,7 @@ export default function App() {
             Harnessing Computer Vision and Expert Agricultural Knowledge Bases to support smallholder farmers and crop agronomists.
           </p>
           <div className="text-[10px] font-mono text-emerald-400/40 pt-2">
-            Mini-Project Version • Handcrafted using Gemini 3.5 Models
+            Developed by B Sachin, R Sooriya Prakash & K Vishnu • Guided by Dr. V. Vidhya • Powered by Gemini Vision Models
           </div>
         </div>
       </footer>
