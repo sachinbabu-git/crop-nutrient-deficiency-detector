@@ -77,7 +77,7 @@ Never commit your `.env` file or API key to GitHub.
 npm run dev
 ```
 
-Then open the local URL shown in the terminal (usually `http://localhost:5173`).
+Then open `http://localhost:3000` in your browser (or the `PORT` you set in `.env`, if you changed it).
 
 ## Usage
 

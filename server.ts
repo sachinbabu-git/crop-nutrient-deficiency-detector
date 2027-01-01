@@ -7,7 +7,14 @@ import { createServer as createViteServer } from "vite";
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+// Hosting platforms assign the port via the PORT env var (documented in
+// .env.example), so honour it instead of hardcoding 3000; fall back to
+// 3000 when it is unset or not a valid port number.
+const parsedPort = Number(process.env.PORT);
+const PORT =
+  Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort <= 65535
+    ? parsedPort
+    : 3000;
 
 // Increase request size limit to handle large base64 crop leaf or fruit images
 app.use(express.json({ limit: "25mb" }));
